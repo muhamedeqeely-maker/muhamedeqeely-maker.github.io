@@ -39,7 +39,7 @@
     }, { passive: true });
   }
 
-  /* ---- phone: dock the companion at the foot of each section ---- */
+  /* ---- phone: the companion stands at each section's foot ---- */
   var dockMQ = window.matchMedia('(max-width:820px)');
   var docks = [];
   function clearDocks() {
@@ -54,9 +54,12 @@
       var c = src.cloneNode(true);
       c.removeAttribute('id');
       c.classList.add('avatar-dock');
+      if (host.id) c.setAttribute('data-sec', host.id);
       Array.prototype.forEach.call(c.querySelectorAll('[id]'), function (el) { el.removeAttribute('id'); });
       var g = c.querySelector('.av-glow');
       if (g) g.setAttribute('fill', 'rgba(190,61,30,.18)');
+      var lb = c.querySelector('.av-label');
+      if (lb) lb.textContent = 'معاك';
       host.appendChild(c);
       docks.push(c);
     });
@@ -77,21 +80,34 @@
       contact:  { t: 'كلّمني',      lean: '-7deg', shift: '-6px' }
     };
     var timer = null;
+    function mark(el, p) {
+      if (!el) return;
+      el.style.setProperty('--lean', p.lean);
+      el.style.setProperty('--shift', p.shift);
+      el.classList.add('is-gesture');
+      clearTimeout(timer);
+      timer = setTimeout(function () { el.classList.remove('is-gesture'); }, 2400);
+    }
     function pose(id) {
       var p = poses[id] || poses.top;
-      avLabel.textContent = p.t;
-      av.style.setProperty('--lean', p.lean);
-      av.style.setProperty('--shift', p.shift);
-      av.classList.add('is-gesture');
-      clearTimeout(timer);
-      timer = setTimeout(function () { av.classList.remove('is-gesture'); }, 2400);
+      if (avLabel) avLabel.textContent = p.t;
+      mark(av, p);
+      Array.prototype.forEach.call(document.querySelectorAll('.avatar-dock'), function (d) {
+        d.classList.remove('is-gesture');
+        if (d.getAttribute('data-sec') === id) mark(d, p);
+      });
+      try { sessionStorage.setItem('av-sec', id); } catch (e) {}
     }
-    var secs = document.querySelectorAll('section[id], main#top');
+    var secs = document.querySelectorAll('section[id], main#top, section.sec, section.say');
+    var greeted = false;
+    try { greeted = sessionStorage.getItem('av-greeted') === '1'; } catch (e) {}
     if ('IntersectionObserver' in window && !reduce) {
       var avIO = new IntersectionObserver(function (entries) {
         entries.forEach(function (e) {
           if (!e.isIntersecting) return;
-          pose(e.target.id);
+          var id = e.target.id || (e.target.className || 'top').split(' ')[0];
+          if (!greeted) { greeted = true; try { sessionStorage.setItem('av-greeted', '1'); } catch (err) {} }
+          pose(id);
         });
       }, { rootMargin: '-42% 0px -46% 0px' });
       secs.forEach(function (s) { avIO.observe(s); });
