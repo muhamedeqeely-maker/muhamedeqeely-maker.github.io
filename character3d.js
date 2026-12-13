@@ -30,9 +30,7 @@
     renderer.outputColorSpace = THREE.SRGBColorSpace;
 
     var scene = new THREE.Scene();
-    var camera = new THREE.PerspectiveCamera(26, 1, 0.1, 40);
-    camera.position.set(0, 0.05, 5.2);
-    camera.lookAt(0, -0.15, 0);
+    var camera = new THREE.PerspectiveCamera(26, 1, 0.1, 60);
 
     var root = new THREE.Group();
     scene.add(root);
@@ -151,6 +149,21 @@
     fill.position.set(-1.5, -1.2, 2.6);
     scene.add(fill);
 
+    var box = new THREE.Box3().setFromObject(root);
+    var size = box.getSize(new THREE.Vector3());
+    var center = box.getCenter(new THREE.Vector3());
+
+    function frameCamera(aspect) {
+      camera.aspect = aspect;
+      var vFov = camera.fov * Math.PI / 180;
+      var distH = (size.y * 0.5) / Math.tan(vFov / 2);
+      var distW = (size.x * 0.5) / Math.tan(vFov / 2) / Math.max(aspect, 0.0001);
+      var dist = Math.max(distH, distW) * 1.08;
+      camera.position.set(center.x, center.y + size.y * 0.02, center.z + dist);
+      camera.lookAt(center.x, center.y, center.z);
+      camera.updateProjectionMatrix();
+    }
+
     function resize() {
       var w = host.clientWidth || 72;
       var h = Math.round(w * 1.42);
@@ -158,8 +171,7 @@
       renderer.setPixelRatio(dpr);
       renderer.setSize(w, h, false);
       canvas.style.height = h + 'px';
-      camera.aspect = w / h;
-      camera.updateProjectionMatrix();
+      frameCamera(w / h);
     }
     resize();
     window.addEventListener('resize', resize, { passive: true });

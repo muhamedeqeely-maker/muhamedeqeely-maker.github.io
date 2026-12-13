@@ -342,7 +342,7 @@ section[id],.group-h[id]{scroll-margin-top:96px}
 /* ---------------- avatar companion ---------------- */
 .avatar{
   position:fixed;inset-block-end:18px;inset-inline-start:2px;z-index:45;
-  width:clamp(58px,5.2vw,88px);pointer-events:none;
+  width:clamp(64px,6.4vw,104px);pointer-events:none;
   transform:translate3d(0,0,0);
   transition:transform 1s var(--ease),opacity .5s var(--ease);
   will-change:transform;
