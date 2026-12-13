@@ -373,10 +373,10 @@ section[id],.group-h[id]{scroll-margin-top:96px}
 /* ---------------- responsive ---------------- */
 @media (max-width:1080px){
   .hero-grid{grid-template-columns:1fr;gap:var(--s3)}
-  .hero-media{order:-1;max-width:min(100%,420px)}
+  .hero-media{order:-1;max-width:min(100%,420px);justify-self:center}
   .hero-name{font-size:clamp(38px,10vw,72px)}
   .about-grid{grid-template-columns:1fr}
-  .about-media{grid-template-columns:minmax(0,360px);justify-content:end}
+  .about-media{grid-template-columns:minmax(0,380px);justify-content:center}
   .exp-grid{grid-template-columns:1fr;gap:var(--s3)}
   .vid-grid{grid-template-columns:repeat(2,1fr)}
   .vid-grid-sm{grid-template-columns:repeat(3,1fr)}
