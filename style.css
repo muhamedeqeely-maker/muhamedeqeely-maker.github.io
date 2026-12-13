@@ -269,7 +269,7 @@ section[id],.group-h[id]{scroll-margin-top:96px}
 .cv-txt b{font-weight:600;font-size:14.5px}
 .cv-txt i{font-style:normal;font-size:11.5px;color:rgba(243,239,231,.66)}
 .about-txt{min-width:0}
-.about-lede{font-family:'Reem Kufi',serif;font-weight:600;font-size:clamp(19px,2.4vw,27px);line-height:1.6;margin:0 0 var(--s2)}
+.about-lede{font-family:'IBM Plex Sans Arabic',sans-serif;font-weight:600;font-size:clamp(19px,2.2vw,25px);line-height:1.75;color:var(--ink);margin:0 0 var(--s2)}
 .about-txt p{margin:0 0 16px;font-size:16px;line-height:2;color:var(--ink-2);max-width:66ch}
 .about-txt p b{font-weight:600;color:var(--ink)}
 .facts{list-style:none;margin:var(--s3) 0 0;padding:0;display:grid;gap:1px;background:var(--line-2);border-radius:14px;overflow:hidden}
@@ -341,7 +341,7 @@ section[id],.group-h[id]{scroll-margin-top:96px}
 
 /* ---------------- avatar companion ---------------- */
 .avatar{
-  position:fixed;inset-block-end:18px;inset-inline-start:18px;z-index:45;
+  position:fixed;inset-block-end:18px;inset-inline-start:2px;z-index:45;
   width:clamp(58px,5.2vw,88px);pointer-events:none;
   transform:translate3d(0,0,0);
   transition:transform 1s var(--ease),opacity .5s var(--ease);
