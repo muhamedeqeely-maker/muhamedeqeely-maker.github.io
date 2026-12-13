@@ -39,6 +39,30 @@
     }, { passive: true });
   }
 
+  /* ---- phone: dock the companion at the foot of each section ---- */
+  var dockMQ = window.matchMedia('(max-width:820px)');
+  var docks = [];
+  function clearDocks() {
+    docks.forEach(function (d) { if (d.parentNode) d.parentNode.removeChild(d); });
+    docks = [];
+  }
+  function buildDocks() {
+    clearDocks();
+    if (!av || !dockMQ.matches) return;
+    Array.prototype.forEach.call(document.querySelectorAll('.hero, .sec, .say'), function (host) {
+      var c = av.cloneNode(true);
+      c.removeAttribute('id');
+      c.classList.add('avatar-dock');
+      Array.prototype.forEach.call(c.querySelectorAll('[id]'), function (el) { el.removeAttribute('id'); });
+      var g = c.querySelector('.av-glow');
+      if (g) g.setAttribute('fill', 'rgba(190,61,30,.18)');
+      host.appendChild(c);
+      docks.push(c);
+    });
+  }
+  buildDocks();
+  if (dockMQ.addEventListener) dockMQ.addEventListener('change', buildDocks);
+
   /* ---- avatar companion ---- */
   var av = document.getElementById('avatar');
   if (av) {
