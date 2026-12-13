@@ -494,3 +494,5 @@ section[id],.group-h[id]{scroll-margin-top:96px}
   .avatar .av-label{display:block;opacity:1;transform:none;font-size:12px;padding:5px 11px;inset-inline-end:0}
   .avatar-dock{display:none!important}
 }
+
+.avatar canvas{filter:drop-shadow(0 12px 18px rgba(16,14,11,.28))}
