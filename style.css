@@ -404,7 +404,7 @@ section[id],.group-h[id]{scroll-margin-top:96px}
   .foot-bot{flex-direction:column;align-items:flex-start;gap:6px}
   .avatar{display:none}
   .avatar-dock{display:block;position:absolute;inset-block-end:2px;inset-inline-start:auto;inset-inline-end:6px;width:64px;opacity:.96;z-index:3}
-  .avatar-dock .av-label{display:block;opacity:1;transform:none;font-size:12px;padding:5px 11px;inset-inline-end:0}
+  .avatar.avatar-dock .av-label{display:block;opacity:1;transform:none;font-size:12px;padding:5px 11px;inset-inline-end:0}
   .hero,.sec,.say{position:relative}
   .hero,.sec,.say{padding-block-end:calc(var(--s5) + 98px)}
   .avatar svg{filter:drop-shadow(0 10px 16px rgba(16,14,11,.28))}
