@@ -473,4 +473,7 @@ section[id],.group-h[id]{scroll-margin-top:96px}
   .pager{grid-template-columns:1fr}
   .pager-next{text-align:start}
   .home-cta-in{flex-direction:column;align-items:flex-start}
+  .hero,.sec,.say,.contact,.page-head,.page-body{padding-block-end:calc(var(--s5) + 98px)}
+  .contact{margin-block-end:var(--s5)}
+  .home-cta{padding-block-end:calc(var(--s5) + 98px)}
 }
