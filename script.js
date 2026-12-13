@@ -6,34 +6,26 @@
   document.querySelectorAll('.reveal').forEach(function (el) {
     var p = el.parentElement;
     var n = groups.get(p) || 0;
-    el.style.setProperty('--i', Math.min(n, 5));
+    el.style.setProperty('--i', Math.min(n, 4));
     groups.set(p, n + 1);
   });
 
   var els = document.querySelectorAll('.reveal, .band');
-  function showAll() {
-    els.forEach(function (el) { el.classList.add('in'); });
-  }
+  function showAll() { els.forEach(function (el) { el.classList.add('in'); }); }
 
   if (reduce || !('IntersectionObserver' in window)) {
     showAll();
   } else {
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {
-        if (e.isIntersecting) {
-          e.target.classList.add('in');
-          io.unobserve(e.target);
-        }
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
       });
-    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
-
+    }, { rootMargin: '0px 0px -6% 0px', threshold: 0.06 });
     els.forEach(function (el) { io.observe(el); });
-
-    /* if the observer itself errors, reveal everything rather than leave it hidden */
     window.addEventListener('error', showAll);
   }
 
-  /* ---- header hairline gets stronger once scrolled ---- */
+  /* ---- header hairline ---- */
   var hdr = document.querySelector('.hdr');
   if (hdr) {
     var ticking = false;
@@ -41,13 +33,46 @@
       if (ticking) return;
       ticking = true;
       requestAnimationFrame(function () {
-        hdr.style.borderBottomColor = window.scrollY > 24
-          ? 'rgba(20,17,13,.24)'
-          : 'rgba(20,17,13,.14)';
+        hdr.classList.toggle('is-scrolled', window.scrollY > 24);
         ticking = false;
       });
     }, { passive: true });
   }
+
+  /* ---- avatar companion ---- */
+  var av = document.getElementById('avatar');
+  if (av) {
+    var avLabel = av.querySelector('.av-label');
+    var poses = {
+      top:      { t: 'أهلاً بيك',   lean: '-6deg', shift: '-5px' },
+      work:     { t: 'ده الشغل',    lean: '-5deg', shift: '-6px' },
+      services: { t: 'الخدمات',     lean: '-4deg', shift: '-4px' },
+      about:    { t: 'عنّي',        lean: '5deg',  shift: '4px' },
+      exp:      { t: 'الخبرة',      lean: '4deg',  shift: '3px' },
+      contact:  { t: 'كلّمني',      lean: '-7deg', shift: '-6px' }
+    };
+    var timer = null;
+    function pose(id) {
+      var p = poses[id] || poses.top;
+      avLabel.textContent = p.t;
+      av.style.setProperty('--lean', p.lean);
+      av.style.setProperty('--shift', p.shift);
+      av.classList.add('is-gesture');
+      clearTimeout(timer);
+      timer = setTimeout(function () { av.classList.remove('is-gesture'); }, 2400);
+    }
+    var secs = document.querySelectorAll('section[id], main#top');
+    if ('IntersectionObserver' in window && !reduce) {
+      var avIO = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (!e.isIntersecting) return;
+          pose(e.target.id);
+        });
+      }, { rootMargin: '-42% 0px -46% 0px' });
+      secs.forEach(function (s) { avIO.observe(s); });
+    }
+  }
+
   /* ---- video lightbox ---- */
   var lb = document.getElementById('lb');
   if (lb) {
@@ -84,5 +109,4 @@
       if (!lb.hidden && e.key === 'Escape') closeLb();
     });
   }
-
 })();
