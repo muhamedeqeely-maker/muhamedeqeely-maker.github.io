@@ -50,7 +50,7 @@
     clearDocks();
     var src = document.getElementById('avatar');
     if (!src || !dockMQ.matches) return;
-    Array.prototype.forEach.call(document.querySelectorAll('.hero, .sec, .say'), function (host) {
+    Array.prototype.forEach.call(document.querySelectorAll('.hero, .sec:not(.no-dock), .say, .contact'), function (host) {
       var c = src.cloneNode(true);
       c.removeAttribute('id');
       c.classList.add('avatar-dock');

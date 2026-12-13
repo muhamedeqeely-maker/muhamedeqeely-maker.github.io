@@ -429,6 +429,7 @@ section[id],.group-h[id]{scroll-margin-top:96px}
 .crumb{display:flex;gap:8px;align-items:center;font-size:12.5px;color:var(--ink-3);margin-bottom:var(--s2)}
 .crumb a{color:var(--ink-2)}
 .page-head{padding-block:calc(var(--s4) + 12px) var(--s3)}
+.sec.no-dock{padding-block-end:var(--s5)}
 .page-body{padding-block:0 var(--s5)}
 .page-body .about-lede{max-width:58ch;margin-bottom:var(--s3)}
 .cs-media-page{grid-template-columns:1fr 1fr;gap:clamp(10px,1.6vw,18px)}
