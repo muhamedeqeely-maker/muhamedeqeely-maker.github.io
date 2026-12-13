@@ -48,9 +48,10 @@
   }
   function buildDocks() {
     clearDocks();
-    if (!av || !dockMQ.matches) return;
+    var src = document.getElementById('avatar');
+    if (!src || !dockMQ.matches) return;
     Array.prototype.forEach.call(document.querySelectorAll('.hero, .sec, .say'), function (host) {
-      var c = av.cloneNode(true);
+      var c = src.cloneNode(true);
       c.removeAttribute('id');
       c.classList.add('avatar-dock');
       Array.prototype.forEach.call(c.querySelectorAll('[id]'), function (el) { el.removeAttribute('id'); });
