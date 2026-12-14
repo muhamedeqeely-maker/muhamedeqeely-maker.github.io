@@ -342,7 +342,7 @@ section[id],.group-h[id]{scroll-margin-top:96px}
 /* ---------------- avatar companion ---------------- */
 .avatar{
   position:fixed;inset-block-end:18px;inset-inline-start:2px;z-index:45;
-  width:clamp(64px,6.4vw,104px);pointer-events:none;
+  width:clamp(58px,5.2vw,88px);pointer-events:none;
   transform:translate3d(0,0,0);
   transition:transform 1s var(--ease),opacity .5s var(--ease);
   will-change:transform;
@@ -484,15 +484,3 @@ section[id],.group-h[id]{scroll-margin-top:96px}
   .contact{margin-block-end:var(--s5)}
   .home-cta{padding-block-end:calc(var(--s5) + 98px)}
 }
-
-/* ---------------- 3D companion ---------------- */
-.avatar .av3d{display:none;width:100%;height:auto}
-.avatar.has3d .av3d{display:block}
-.avatar.has3d .av-fallback{display:none}
-@media (max-width:820px){
-  .avatar{display:block;position:absolute;inset-block-end:auto;inset-inline-start:auto;inset-inline-end:6px;width:64px;opacity:.98;z-index:3}
-  .avatar .av-label{display:block;opacity:1;transform:none;font-size:12px;padding:5px 11px;inset-inline-end:0}
-  .avatar-dock{display:none!important}
-}
-
-.avatar canvas{filter:drop-shadow(0 12px 18px rgba(16,14,11,.28))}
