@@ -39,35 +39,33 @@
     }, { passive: true });
   }
 
-  /* ---- phone: the companion stands at the foot of the section you are in ---- */
+  /* ---- phone: the companion stands at each section's foot ---- */
   var dockMQ = window.matchMedia('(max-width:820px)');
-  function placeAvatar() {
-    var el = document.getElementById('avatar');
-    if (!el) return;
-    if (!dockMQ.matches) { el.style.top = ''; return; }
-    var mid = window.innerHeight * 0.55;
-    var hosts = [].slice.call(document.querySelectorAll('.hero, .sec, .say, .contact'));
-    if (!hosts.length) return;
-    var chosen = hosts[0];
-    for (var i = 0; i < hosts.length; i++) {
-      chosen = hosts[i];
-      if (hosts[i].getBoundingClientRect().bottom > mid) break;
-    }
-    var r = chosen.getBoundingClientRect();
-    var top = r.bottom + window.scrollY - el.offsetHeight - 2;
-    el.style.top = Math.max(0, Math.round(top)) + 'px';
+  var docks = [];
+  function clearDocks() {
+    docks.forEach(function (d) { if (d.parentNode) d.parentNode.removeChild(d); });
+    docks = [];
   }
-  var placeTick = false;
-  function onScrollPlace() {
-    if (placeTick) return;
-    placeTick = true;
-    requestAnimationFrame(function () { placeAvatar(); placeTick = false; });
+  function buildDocks() {
+    clearDocks();
+    var src = document.getElementById('avatar');
+    if (!src || !dockMQ.matches) return;
+    Array.prototype.forEach.call(document.querySelectorAll('.hero, .sec:not(.no-dock), .say, .contact'), function (host) {
+      var c = src.cloneNode(true);
+      c.removeAttribute('id');
+      c.classList.add('avatar-dock');
+      if (host.id) c.setAttribute('data-sec', host.id);
+      Array.prototype.forEach.call(c.querySelectorAll('[id]'), function (el) { el.removeAttribute('id'); });
+      var g = c.querySelector('.av-glow');
+      if (g) g.setAttribute('fill', 'rgba(190,61,30,.18)');
+      var lb = c.querySelector('.av-label');
+      if (lb) lb.textContent = 'معاك';
+      host.appendChild(c);
+      docks.push(c);
+    });
   }
-  window.addEventListener('scroll', onScrollPlace, { passive: true });
-  window.addEventListener('resize', onScrollPlace, { passive: true });
-  if (dockMQ.addEventListener) dockMQ.addEventListener('change', placeAvatar);
-  placeAvatar();
-  window.addEventListener('load', placeAvatar);
+  buildDocks();
+  if (dockMQ.addEventListener) dockMQ.addEventListener('change', buildDocks);
 
   /* ---- avatar companion ---- */
   var av = document.getElementById('avatar');
@@ -92,8 +90,12 @@
     }
     function pose(id) {
       var p = poses[id] || poses.top;
-      if (avLabel) avLabel.textContent = dockMQ.matches ? 'معاك' : p.t;
+      if (avLabel) avLabel.textContent = p.t;
       mark(av, p);
+      Array.prototype.forEach.call(document.querySelectorAll('.avatar-dock'), function (d) {
+        d.classList.remove('is-gesture');
+        if (d.getAttribute('data-sec') === id) mark(d, p);
+      });
       try { sessionStorage.setItem('av-sec', id); } catch (e) {}
     }
     var secs = document.querySelectorAll('section[id], main#top, section.sec, section.say');
