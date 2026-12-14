@@ -74,67 +74,71 @@
     head.position.y = 0.02;
     root.add(head);
 
-    var skull = new THREE.Mesh(new THREE.SphereGeometry(0.4, 56, 40), skin);
-    skull.scale.set(1, 1.12, 0.94);
+    var skull = new THREE.Mesh(new THREE.SphereGeometry(0.4, 64, 44), skin);
+    skull.scale.set(1, 1.1, 0.95);
     head.add(skull);
 
-    var jaw = new THREE.Mesh(new THREE.SphereGeometry(0.33, 44, 30), skin);
-    jaw.scale.set(0.96, 0.82, 0.9);
-    jaw.position.set(0, -0.24, 0.04);
+    var jaw = new THREE.Mesh(new THREE.SphereGeometry(0.33, 48, 32), skin);
+    jaw.scale.set(0.97, 0.86, 0.92);
+    jaw.position.set(0, -0.2, 0.03);
     head.add(jaw);
 
-    // hair: top cap + back, front hairline clear
-    var cap = new THREE.Mesh(new THREE.SphereGeometry(0.412, 56, 40, 0, Math.PI * 2, 0, Math.PI * 0.46), hairMat);
-    cap.scale.set(1.02, 1.06, 1.02);
-    cap.position.y = 0.02;
+    // hair: cap sitting on the crown, hairline above the brows
+    var cap = new THREE.Mesh(new THREE.SphereGeometry(0.407, 64, 44, 0, Math.PI * 2, 0, Math.PI * 0.40), hairMat);
+    cap.scale.set(1.03, 1.08, 1.03);
+    cap.position.y = 0.055;
     head.add(cap);
 
-    var backHair = new THREE.Mesh(new THREE.SphereGeometry(0.405, 40, 28, Math.PI * 0.62, Math.PI * 0.76, 0, Math.PI * 0.72), hairMat);
-    backHair.scale.set(1.03, 1.04, 1.02);
-    backHair.position.y = 0.0;
+    var backHair = new THREE.Mesh(new THREE.SphereGeometry(0.404, 48, 32, Math.PI * 0.55, Math.PI * 0.9, 0, Math.PI * 0.62), hairMat);
+    backHair.scale.set(1.02, 1.05, 1.02);
     head.add(backHair);
 
-    // beard: shell across the jaw, open at the mouth
-    var beard = new THREE.Mesh(new THREE.SphereGeometry(0.35, 48, 32, Math.PI * 0.42, Math.PI * 0.68, Math.PI * 0.42, Math.PI * 0.55), hairMat);
-    beard.scale.set(1.04, 1.0, 1.05);
-    beard.position.set(0, -0.2, 0.02);
+    // beard: rounded cup over the jaw, mouth left open
+    var beard = new THREE.Mesh(new THREE.SphereGeometry(0.362, 56, 36, 0, Math.PI * 2, Math.PI * 0.46, Math.PI * 0.54), hairMat);
+    beard.scale.set(1.0, 0.98, 1.02);
+    beard.position.set(0, -0.15, 0.015);
     head.add(beard);
 
-    var chin = new THREE.Mesh(new THREE.SphereGeometry(0.26, 36, 26, Math.PI * 0.3, Math.PI * 0.9, Math.PI * 0.5, Math.PI * 0.42), hairMat);
-    chin.scale.set(1.0, 0.92, 1.06);
-    chin.position.set(0, -0.3, 0.08);
-    head.add(chin);
+    // sideburns joining hair to beard
+    [-1, 1].forEach(function (s) {
+      var sb = new THREE.Mesh(new THREE.SphereGeometry(0.11, 24, 18), hairMat);
+      sb.scale.set(0.62, 1.5, 0.8);
+      sb.position.set(0.315 * s, -0.03, 0.06);
+      head.add(sb);
+    });
 
-    // moustache + mouth
-    var mo = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.045, 0.06), hairMat);
-    mo.position.set(0, -0.135, 0.345);
-    head.add(mo);
-
-    var mouth = new THREE.Mesh(new THREE.BoxGeometry(0.13, 0.03, 0.03), skinWarm);
-    mouth.position.set(0, -0.18, 0.352);
+    // mouth opening: skin patch over the beard, moustache above it
+    var mouth = new THREE.Mesh(new THREE.SphereGeometry(0.085, 28, 20), skinWarm);
+    mouth.scale.set(1.05, 0.62, 0.6);
+    mouth.position.set(0, -0.175, 0.318);
     head.add(mouth);
 
+    var mo = new THREE.Mesh(new THREE.SphereGeometry(0.075, 28, 20), hairMat);
+    mo.scale.set(1.5, 0.4, 0.55);
+    mo.position.set(0, -0.125, 0.335);
+    head.add(mo);
+
     // nose
-    var nose = new THREE.Mesh(new THREE.ConeGeometry(0.062, 0.2, 20), skin);
-    nose.rotation.x = Math.PI * 0.5;
-    nose.position.set(0, -0.04, 0.41);
+    var nose = new THREE.Mesh(new THREE.SphereGeometry(0.062, 28, 20), skin);
+    nose.scale.set(0.85, 1.25, 1.0);
+    nose.position.set(0, -0.02, 0.395);
     head.add(nose);
 
     // eyes, brows, ears
-    var eyeGeo = new THREE.SphereGeometry(0.048, 20, 16);
+    var eyeGeo = new THREE.SphereGeometry(0.036, 20, 16);
     [-1, 1].forEach(function (s) {
       var eye = new THREE.Mesh(eyeGeo, dark);
-      eye.position.set(0.135 * s, 0.055, 0.352);
+      eye.position.set(0.125 * s, 0.055, 0.358);
       head.add(eye);
 
-      var brow = new THREE.Mesh(new THREE.BoxGeometry(0.15, 0.032, 0.05), hairMat);
-      brow.position.set(0.14 * s, 0.15, 0.355);
-      brow.rotation.z = -0.1 * s;
+      var brow = new THREE.Mesh(new THREE.BoxGeometry(0.135, 0.028, 0.045), hairMat);
+      brow.position.set(0.13 * s, 0.135, 0.352);
+      brow.rotation.z = -0.12 * s;
       head.add(brow);
 
-      var ear = new THREE.Mesh(new THREE.SphereGeometry(0.08, 20, 16), skinWarm);
-      ear.scale.set(0.5, 1, 0.75);
-      ear.position.set(0.39 * s, -0.02, 0);
+      var ear = new THREE.Mesh(new THREE.SphereGeometry(0.075, 20, 16), skinWarm);
+      ear.scale.set(0.5, 1, 0.72);
+      ear.position.set(0.385 * s, -0.02, 0);
       head.add(ear);
     });
 
@@ -181,13 +185,13 @@
       var t = (now - t0) / 1000;
       scrollT *= 0.94;
       if (!reduce) {
-        root.rotation.y = Math.sin(t * 0.5) * 0.06 + scrollT * 0.85;
-        head.rotation.y = Math.sin(t * 0.42 + 0.6) * 0.12 + scrollT * 0.5;
+        root.rotation.y = -0.32 + Math.sin(t * 0.5) * 0.07 + scrollT * 0.85;
+        head.rotation.y = 0.12 + Math.sin(t * 0.42 + 0.6) * 0.1 + scrollT * 0.45;
         head.rotation.x = Math.sin(t * 0.7) * 0.025;
         root.position.y = Math.sin(t * 0.9) * 0.01;
         shoulders.scale.y = 0.46 + Math.sin(t * 0.9) * 0.005;
       } else {
-        root.rotation.y = scrollT * 0.4;
+        root.rotation.y = -0.32 + scrollT * 0.4;
       }
       renderer.render(scene, camera);
     }
