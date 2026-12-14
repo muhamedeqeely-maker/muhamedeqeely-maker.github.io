@@ -164,6 +164,11 @@
       root.style.setProperty('--py-f', (p * 18).toFixed(2) + 'px');
       root.style.setProperty('--py-b', (p * 6).toFixed(2) + 'px');
       root.style.setProperty('--rot-f', (p * 3).toFixed(2) + 'deg');
+      var dock = document.querySelector('.avatar-dock');
+      var hdr = document.querySelector('.hdr') || document.querySelector('header');
+      if (dock && hdr) {
+        dock.classList.toggle('is-under', dock.getBoundingClientRect().top < hdr.getBoundingClientRect().bottom + 6);
+      }
     }
     function onScroll() {
       if (raf) return;
