@@ -155,21 +155,24 @@
   /* companion parallax: the two layers drift against each other on scroll */
   (function () {
     var root = document.documentElement;
-    var lastY = window.pageYOffset || 0, raf = false;
+    var av = document.getElementById('avatar');
+    if (!av) return;
+    var raf = false;
     function step() {
-      var y = window.pageYOffset || 0;
-      var d = y - lastY;
-      lastY = y;
-      var f = Math.max(-9, Math.min(9, d * 0.55));
-      var b = Math.max(-4, Math.min(4, d * 0.20));
-      var r = Math.max(-1.6, Math.min(1.6, d * 0.05));
-      root.style.setProperty('--py-f', f.toFixed(2) + 'px');
-      root.style.setProperty('--py-b', b.toFixed(2) + 'px');
-      root.style.setProperty('--rot-f', r.toFixed(2) + 'deg');
+      var r = av.getBoundingClientRect();
+      var vh = window.innerHeight || 800;
+      var p = (vh - r.top) / (vh + r.height);
+      p = Math.max(0, Math.min(1, p)) - 0.5;
+      root.style.setProperty('--py-f', (p * 18).toFixed(2) + 'px');
+      root.style.setProperty('--py-b', (p * 6).toFixed(2) + 'px');
+      root.style.setProperty('--rot-f', (p * 3).toFixed(2) + 'deg');
     }
-    window.addEventListener('scroll', function () {
+    function onScroll() {
       if (raf) return;
       raf = true;
       requestAnimationFrame(function () { step(); raf = false; });
-    }, { passive: true });
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    step();
   })();
