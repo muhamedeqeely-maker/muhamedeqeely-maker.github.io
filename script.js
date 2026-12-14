@@ -165,10 +165,23 @@
       root.style.setProperty('--py-f', (p * 18).toFixed(2) + 'px');
       root.style.setProperty('--py-b', (p * 6).toFixed(2) + 'px');
       root.style.setProperty('--rot-f', (p * 3).toFixed(2) + 'deg');
-      var dock = document.querySelector('.avatar-dock');
       var hdr = document.querySelector('.hdr') || document.querySelector('header');
-      if (dock && hdr) {
-        dock.classList.toggle('is-under', dock.getBoundingClientRect().top < hdr.getBoundingClientRect().bottom + 6);
+      var hb = hdr ? hdr.getBoundingClientRect().bottom + 6 : 0;
+      var list = document.querySelectorAll('.avatar-dock');
+      /* one companion per viewport: keep the dock nearest the middle, hide the rest */
+      var best = null, bestD = Infinity;
+      for (var i = 0; i < list.length; i++) {
+        var r = list[i].getBoundingClientRect();
+        if (r.bottom > hb && r.top < vh) {
+          var d = Math.abs((r.top + r.bottom) / 2 - vh / 2);
+          if (d < bestD) { bestD = d; best = list[i]; }
+        }
+      }
+      for (var j = 0; j < list.length; j++) {
+        var dj = list[j];
+        var rj = dj.getBoundingClientRect();
+        dj.classList.toggle('is-under', rj.top < hb);
+        dj.classList.toggle('is-off', dj !== best && rj.bottom > hb && rj.top < vh);
       }
     }
     function onScroll() {
