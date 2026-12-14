@@ -125,6 +125,7 @@
     function openLb(btn) {
       lastBtn = btn;
       vid.src = btn.getAttribute('data-v');
+      vid.load();
       lbT.textContent = btn.getAttribute('data-t') || '';
       lbD.textContent = btn.getAttribute('data-d') || '';
       lb.hidden = false;
