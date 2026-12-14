@@ -84,9 +84,9 @@
     head.add(jaw);
 
     // hair: cap sitting on the crown, hairline above the brows
-    var cap = new THREE.Mesh(new THREE.SphereGeometry(0.407, 64, 44, 0, Math.PI * 2, 0, Math.PI * 0.40), hairMat);
+    var cap = new THREE.Mesh(new THREE.SphereGeometry(0.407, 64, 44, 0, Math.PI * 2, 0, Math.PI * 0.34), hairMat);
     cap.scale.set(1.03, 1.08, 1.03);
-    cap.position.y = 0.055;
+    cap.position.y = 0.075;
     head.add(cap);
 
     var backHair = new THREE.Mesh(new THREE.SphereGeometry(0.404, 48, 32, Math.PI * 0.55, Math.PI * 0.9, 0, Math.PI * 0.62), hairMat);
@@ -94,15 +94,15 @@
     head.add(backHair);
 
     // beard: rounded cup over the jaw, mouth left open
-    var beard = new THREE.Mesh(new THREE.SphereGeometry(0.362, 56, 36, 0, Math.PI * 2, Math.PI * 0.46, Math.PI * 0.54), hairMat);
+    var beard = new THREE.Mesh(new THREE.SphereGeometry(0.345, 56, 36, 0, Math.PI * 2, Math.PI * 0.52, Math.PI * 0.48), hairMat);
     beard.scale.set(1.0, 0.98, 1.02);
-    beard.position.set(0, -0.15, 0.015);
+    beard.position.set(0, -0.175, 0.02);
     head.add(beard);
 
     // sideburns joining hair to beard
     [-1, 1].forEach(function (s) {
       var sb = new THREE.Mesh(new THREE.SphereGeometry(0.11, 24, 18), hairMat);
-      sb.scale.set(0.62, 1.5, 0.8);
+      sb.scale.set(0.55, 1.35, 0.7);
       sb.position.set(0.315 * s, -0.03, 0.06);
       head.add(sb);
     });
@@ -120,8 +120,8 @@
 
     // nose
     var nose = new THREE.Mesh(new THREE.SphereGeometry(0.062, 28, 20), skin);
-    nose.scale.set(0.85, 1.25, 1.0);
-    nose.position.set(0, -0.02, 0.395);
+    nose.scale.set(0.72, 1.05, 0.9);
+    nose.position.set(0, -0.035, 0.392);
     head.add(nose);
 
     // eyes, brows, ears
@@ -185,13 +185,13 @@
       var t = (now - t0) / 1000;
       scrollT *= 0.94;
       if (!reduce) {
-        root.rotation.y = -0.32 + Math.sin(t * 0.5) * 0.07 + scrollT * 0.85;
-        head.rotation.y = 0.12 + Math.sin(t * 0.42 + 0.6) * 0.1 + scrollT * 0.45;
+        root.rotation.y = -0.2 + Math.sin(t * 0.5) * 0.06 + scrollT * 0.85;
+        head.rotation.y = 0.06 + Math.sin(t * 0.42 + 0.6) * 0.09 + scrollT * 0.45;
         head.rotation.x = Math.sin(t * 0.7) * 0.025;
         root.position.y = Math.sin(t * 0.9) * 0.01;
         shoulders.scale.y = 0.46 + Math.sin(t * 0.9) * 0.005;
       } else {
-        root.rotation.y = -0.32 + scrollT * 0.4;
+        root.rotation.y = -0.2 + scrollT * 0.4;
       }
       renderer.render(scene, camera);
     }
