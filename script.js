@@ -159,10 +159,8 @@
     if (!av) return;
     var raf = false;
     function step() {
-      var r = av.getBoundingClientRect();
       var vh = window.innerHeight || 800;
-      var p = (vh - r.top) / (vh + r.height);
-      p = Math.max(0, Math.min(1, p)) - 0.5;
+      var p = Math.min(1, (window.pageYOffset || 0) / vh) - 0.5;
       root.style.setProperty('--py-f', (p * 18).toFixed(2) + 'px');
       root.style.setProperty('--py-b', (p * 6).toFixed(2) + 'px');
       root.style.setProperty('--rot-f', (p * 3).toFixed(2) + 'deg');
