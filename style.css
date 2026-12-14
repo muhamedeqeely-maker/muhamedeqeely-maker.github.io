@@ -504,7 +504,7 @@ section[id],.group-h[id]{scroll-margin-top:96px}
 
 /* ---------- structure pass: groups, galleries, contact ---------- */
 .hero-stack{display:grid;gap:clamp(18px,3vw,34px);align-items:start}
-.hero-stack .hero-media{max-width:520px}
+.hero-stack .hero-media{max-width:min(400px,66vw);justify-self:end}
 .hero-stack .hero-photo{position:relative}
 .hero-stack .hero-txt{max-width:760px}
 .grp{padding-top:clamp(22px,3.4vw,40px);margin-top:clamp(22px,3.4vw,40px);border-top:1px solid var(--line-2)}
