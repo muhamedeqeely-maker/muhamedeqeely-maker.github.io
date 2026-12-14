@@ -151,3 +151,25 @@
     });
   }
 })();
+
+  /* companion parallax: the two layers drift against each other on scroll */
+  (function () {
+    var root = document.documentElement;
+    var lastY = window.pageYOffset || 0, raf = false;
+    function step() {
+      var y = window.pageYOffset || 0;
+      var d = y - lastY;
+      lastY = y;
+      var f = Math.max(-9, Math.min(9, d * 0.55));
+      var b = Math.max(-4, Math.min(4, d * 0.20));
+      var r = Math.max(-1.6, Math.min(1.6, d * 0.05));
+      root.style.setProperty('--py-f', f.toFixed(2) + 'px');
+      root.style.setProperty('--py-b', b.toFixed(2) + 'px');
+      root.style.setProperty('--rot-f', r.toFixed(2) + 'deg');
+    }
+    window.addEventListener('scroll', function () {
+      if (raf) return;
+      raf = true;
+      requestAnimationFrame(function () { step(); raf = false; });
+    }, { passive: true });
+  })();
