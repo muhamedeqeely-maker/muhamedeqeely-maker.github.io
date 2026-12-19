@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VoyAI Privacy Policy</title>
+<style>
+  :root { color-scheme: light dark; }
+  body {
+    margin: 0 auto; max-width: 46rem; padding: 2.5rem 1.25rem 4rem;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 1rem; line-height: 1.65; color: #1b1b1f; background: #ffffff;
+  }
+  @media (prefers-color-scheme: dark) {
+    body { color: #e7e7ea; background: #121216; }
+    a { color: #8ab4ff; }
+    th { background: #1d1d24; }
+    td, th { border-color: #33333c; }
+    .box { background: #1a1a20; border-color: #33333c; }
+  }
+  h1 { font-size: 1.9rem; line-height: 1.25; margin: 0 0 .35rem; }
+  h2 { font-size: 1.2rem; margin: 2.2rem 0 .6rem; }
+  h3 { font-size: 1rem; margin: 1.4rem 0 .35rem; }
+  p, li { margin: .5rem 0; }
+  .meta { color: #6b6b76; font-size: .9rem; margin-bottom: 1.8rem; }
+  table { width: 100%; border-collapse: collapse; margin: .8rem 0 1rem; font-size: .95rem; }
+  td, th { border: 1px solid #dcdce2; padding: .5rem .6rem; text-align: left; vertical-align: top; }
+  th { background: #f4f4f7; font-weight: 600; }
+  .box { border: 1px solid #dcdce2; border-radius: .6rem; padding: .9rem 1rem; margin: 1rem 0; }
+  code { font-size: .92em; }
+  ul { padding-left: 1.3rem; }
+</style>
+</head>
+<body>
+
+<h1>VoyAI Privacy Policy</h1>
+<p class="meta">App: VoyAI (<code>com.aistudio.voyai.trvapp</code>) &middot; Developer: Mohamed Eqili &middot; Effective 19 December 2026</p>
+
+<p>This policy explains what VoyAI does with your information. It describes the app as it actually works today, including every outside service it talks to.</p>
+
+<div class="box">
+  <p><strong>The short version.</strong> You sign in with an account, and your trips, expenses, packing lists and chat messages are saved on your phone and copied to your own Google account so your other devices can see them. The text you send to the AI is processed by Google's Gemini API through a proxy server the developer runs. There are no ads, no analytics, no trackers, and your data is never sold. You can delete your account and everything in it from inside the app, or from <a href="../delete-account/">this page</a>.</p>
+</div>
+
+<h2>1. Who is responsible</h2>
+<p>VoyAI is made and published by Mohamed Eqili, an individual developer. For any question about this policy or your data, write to <a href="mailto:muhamedeqeely@gmail.com">muhamedeqeely@gmail.com</a>.</p>
+
+<h2>2. What the app collects</h2>
+
+<h3>Your account</h3>
+<ul>
+  <li><strong>Email address</strong>, from the email-and-password sign-up or from your Google account when you sign in with Google. Firebase Authentication also assigns your account a <strong>user ID</strong>.</li>
+  <li>Firebase, Google's app platform, creates an <strong>installation ID</strong> for this copy of the app so sign-in and sync work.</li>
+  <li>The app does not read your Google profile name or photo, and does not ask for your contacts, calendar or files.</li>
+</ul>
+
+<h3>What you put into the app</h3>
+<ul>
+  <li><strong>Trips</strong>: title, destination, origin, dates, travellers, travel style, food and weather preferences, budget, and the itinerary generated for the trip.</li>
+  <li><strong>Expenses</strong> you record against a trip, and <strong>packing lists</strong> you tick off.</li>
+  <li><strong>Chat messages</strong> you send to the in-app assistant.</li>
+</ul>
+
+<h3>Optional profile details, kept only on your phone</h3>
+<ul>
+  <li>Your name, travel style and phone number, if you type them on the Profile screen, plus your theme, notification and language settings. These stay in the app's storage on this device, are never uploaded, and no message or code is ever sent to the phone number.</li>
+</ul>
+
+<h2>3. Where your data goes</h2>
+<p>VoyAI sends data off your phone only for the reasons below. Each line names the service and what it receives.</p>
+
+<table>
+  <tr><th>Service</th><th>What it receives</th><th>Why</th></tr>
+  <tr>
+    <td>Google Firebase Authentication (project <code>voyai-23695</code>)</td>
+    <td>Your email address and password (or your Google sign-in token), and your user ID</td>
+    <td>To create your account and keep you signed in</td>
+  </tr>
+  <tr>
+    <td>Google Cloud Firestore (project <code>voyai-23695</code>)</td>
+    <td>Your trips, expenses, packing lists and chat messages, stored under your user ID</td>
+    <td>So your data is backed up and appears on your other devices</td>
+  </tr>
+  <tr>
+    <td>Google Gemini API, through a proxy server run by the developer</td>
+    <td>The text you ask for (a trip request or a chat message) and the trip details needed to answer it</td>
+    <td>To generate itineraries and chat replies. The proxy adds the API key server-side; no API key is stored in the app</td>
+  </tr>
+  <tr>
+    <td>OpenStreetMap tile servers (tile.openstreetmap.org)</td>
+    <td>The map areas you look at</td>
+    <td>To draw the map. No account and no identifier are sent</td>
+  </tr>
+  <tr>
+    <td>Nominatim, OpenStreetMap's place search</td>
+    <td>The place names you search for</td>
+    <td>To turn a place name into a coordinate for the map</td>
+  </tr>
+  <tr>
+    <td>Open-Meteo</td>
+    <td>The coordinates of the place you are looking at</td>
+    <td>To show the weather forecast for that place. No account or key is used</td>
+  </tr>
+  <tr>
+    <td>Wikipedia and Wikimedia Commons</td>
+    <td>The destination names you search for</td>
+    <td>To show destination information and photos</td>
+  </tr>
+</table>
+
+<p>Google processes sign-in, storage and AI requests as a service provider on the developer's behalf. Your data is not sold, rented or shared for advertising, and the app contains no advertising, analytics or crash-reporting SDKs.</p>
+
+<h2>4. What the app does not collect</h2>
+<ul>
+  <li><strong>No location.</strong> The app has no location permission and never reads GPS. It shows a map, but the map follows places you search for, not where you are.</li>
+  <li><strong>No contacts, photos, files, camera, microphone or calendar.</strong> The app asks for no such permission; the only permissions it declares are internet access and network state.</li>
+  <li><strong>No advertising ID</strong> and no cross-app tracking.</li>
+  <li><strong>No payment information.</strong> VoyAI takes no payments and has no purchases.</li>
+</ul>
+
+<h2>5. How long data is kept</h2>
+<p>Your trips, expenses, packing lists and chat messages stay in your Google account until you delete them in the app or delete your account. Your account stays until you delete it. Deleting your account removes the stored rows and the sign-in itself, and clears the copy on your phone; it cannot be undone.</p>
+
+<h2>6. Deleting your data</h2>
+<p>You can delete your account from inside the app: open <strong>Profile</strong>, tap <strong>Delete account</strong>, and confirm. The app deletes your stored rows, your sign-in and the copy on your phone.</p>
+<p>If you no longer have the app, the same thing can be requested from <a href="../delete-account/">the account deletion page</a>, which explains what is deleted and how to ask.</p>
+<p>Individual trips, expenses, packing items and chat messages can also be deleted one at a time inside the app.</p>
+
+<h2>7. Security</h2>
+<p>All traffic between the app and the services above uses HTTPS. Your stored data is reachable only by your own account: the database rules allow a signed-in person to read and write only their own records. No system is perfectly secure, so keep your password to yourself and use a password you do not use elsewhere.</p>
+
+<h2>8. Children</h2>
+<p>VoyAI is not directed at children under 13, and the app does not knowingly collect information from them.</p>
+
+<h2>9. Changes to this policy</h2>
+<p>If what the app does changes, this page changes with it, and the effective date above is updated. A change that affects what is collected will be described in the app's release notes.</p>
+
+<h2>10. Contact</h2>
+<p>Questions, or a request about your data: <a href="mailto:muhamedeqeely@gmail.com">muhamedeqeely@gmail.com</a>.</p>
+
+</body>
+</html>
